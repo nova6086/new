@@ -1,11 +1,14 @@
-# 红果短剧去广告 Rewrite（基于 Daniaode/hongguo-module AdBlockHosts）
-hostname = ads3-normal.zijieapi.com, ads5-normal.zijieapi.com, ads3-normal-lf.zijieapi.com, ads5-normal-lf.zijieapi.com, *.pangolin-sdk-toutiao*.com, *.pglstatp-toutiao*.com, p*-ad-sign.byteimg.com
+# 红果短剧去广告 Rewrite（整合 Daniaode + home-dns-adblock + hongguo-lite）
+hostname = ad.toutiao.com, zlink.ugsdk.cn, ads*-normal*.zijieapi.com, minigame*-normal*.zijieapi.com, *.pangolin-sdk-toutiao*.com, *.pglstatp-toutiao*.com, p*-ad-sign.byteimg.com, *applog.fqnovel.com, *-misc.fqnovel.com
 
-# 穿山甲 / 巨量广告精准域名拦截
-^https?:\/\/(?:ads[35]-normal(?:-lf)?\.zijieapi\.com|api-access\.pangolin-sdk-toutiao(?:-b|[1-5])?\.com|gromore\.pangolin-sdk-toutiao\.com|lf[36]-ad-union-sdk\.pglstatp-toutiao\.com|p[369]-ad-sign\.byteimg\.com)\/ url reject-200
+# 穿山甲 / 巨量广告 / 小游戏推广 / 素材签名域拦截
+^https?:\/\/(?:ad\.toutiao\.com|zlink\.ugsdk\.cn|ads[0-9]+-normal(?:-[a-z]+)?\.zijieapi\.com|minigame[0-9]+-normal(?:-[a-z]+)?\.zijieapi\.com|p[0-9]+-ad-sign\.byteimg\.com)\/ url reject-200
 
 # 穿山甲 / 巨量轮换域名族拦截
-^https?:\/\/[^\/]*(?:pangolin-sdk-toutiao|pglstatp-toutiao)[a-z0-9-]*\.com\/ url reject-200
+^https?:\/\/[^\/]*(?:pangolin|pglstatp-toutiao)[^\/]*\/ url reject-200
+
+# 红果埋点与日志上报拦截
+^https?:\/\/[^\/]*(?:applog\.fqnovel\.com|-misc\.fqnovel\.com)\/ url reject-200
 
 # 广告接口路径兜底拦截
 ^https?:\/\/[^\/]+\/(?:api\/ad|api\/adx|service\/2\/ad|ad\/union|gromore|api\/pangolin)\/ url reject-200
