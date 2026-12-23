@@ -52,6 +52,8 @@ host, lf6-ad-union-sdk.pglstatp-toutiao.com, reject
 
 # 3. 穿山甲 / 广告素材签名域 / 轮换域名族兜底
 host-suffix, pangle.io, reject
+host-suffix, ad.pangle.cn, reject
+host-suffix, ad.pangolin.cn, reject
 host-suffix, ctobsnssdk.com, reject
 host-suffix, bytedance-ads.com, reject
 host-suffix, bytead.com, reject
@@ -61,12 +63,14 @@ host-suffix, pglstatp-toutiao-b.com, reject
 host-keyword, pangolin, reject
 host-keyword, pglstatp-toutiao, reject
 host-keyword, -ad-sign.byteimg.com, reject
+host-keyword, mgsdk-sign.byteimg.com, reject
+host-keyword, luckycatopen, reject
 host-keyword, ads3-normal, reject
 host-keyword, ads5-normal, reject
 host-keyword, polaris3-normal, reject
 host-keyword, polaris5-normal, reject
 
-# 4. 小游戏试玩 / 线索广告 / 第三方买量落地页与外链源
+# 4. 小游戏试玩 / 线索广告 / 随机子域广告集群 / 第三方买量落地页
 host-suffix, dailygn.com, reject
 host-suffix, hbttl.cn, reject
 host-suffix, ecomuser.snssdk.com, reject
@@ -78,6 +82,14 @@ host-suffix, yingt.fun, reject
 host-suffix, qiezibenpao.com, reject
 host-suffix, tianwenca.com, reject
 host-suffix, app-analytics-services.com, reject
+host-suffix, comfylink.com, reject
+host-suffix, ndcpp.com, reject
+host-suffix, ydycdn.com, reject
+host-suffix, ydycdn.cn, reject
+host-suffix, wmzfylgdsz.com, reject
+host-suffix, qrstuvwxyzab.com, reject
+host-suffix, wuchuyun.com, reject
+host-suffix, xinqiucc.com, reject
 host-keyword, mgsdk, reject
 host-keyword, leads-fe, reject
 

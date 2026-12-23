@@ -1,13 +1,13 @@
-# 红果短剧去广告 Rewrite（整合 Daniaode + home-dns-adblock + hongguo-lite + shadowrocket-toolkit + openwrt-shortdrama-adblock）
-hostname = ad.toutiao.com, zlink.ugsdk.cn, ads*-normal*.zijieapi.com, ads*-normal*.amemv.com, polaris*-normal*.zijieapi.com, minigame*-normal*.zijieapi.com, saveu*-normal*.zijieapi.com, *.pangolin-sdk-toutiao*.com, *.pglstatp-toutiao*.com, *.ctobsnssdk.com, *.bytedance-ads.com, *.bytead.com, p*-ad-sign.byteimg.com, *applog.fqnovel.com, *-misc.fqnovel.com, *.dailygn.com, *.hbttl.cn, ecomuser.snssdk.com, *.byteurl.cn, *.quminglemei.com, *.daztoutiao.cn, zttapk.bscgslb.com, *.yingt.fun, *.qiezibenpao.com, *.tianwenca.com, *.app-analytics-services.com, live-player-log-service.bytedance.com
+# 红果短剧去广告 Rewrite（整合 Daniaode + home-dns-adblock + hongguo-lite + shadowrocket-toolkit + openwrt-shortdrama-adblock + loon-plugins）
+hostname = ad.toutiao.com, ad.pangle.cn, ad.pangolin.cn, zlink.ugsdk.cn, ads*-normal*.zijieapi.com, ads*-normal*.amemv.com, polaris*-normal*.zijieapi.com, minigame*-normal*.zijieapi.com, saveu*-normal*.zijieapi.com, *.pangolin-sdk-toutiao*.com, *.pglstatp-toutiao*.com, *.ctobsnssdk.com, *.bytedance-ads.com, *.bytead.com, p*-ad-sign.byteimg.com, *mgsdk-sign.byteimg.com, *luckycatopen*, *applog.fqnovel.com, *-misc.fqnovel.com, *.dailygn.com, *.hbttl.cn, ecomuser.snssdk.com, *.byteurl.cn, *.quminglemei.com, *.daztoutiao.cn, zttapk.bscgslb.com, *.yingt.fun, *.qiezibenpao.com, *.tianwenca.com, *.app-analytics-services.com, *.comfylink.com, *.ndcpp.com, *.ydycdn.com, *.ydycdn.cn, *.wmzfylgdsz.com, *.qrstuvwxyzab.com, *.wuchuyun.com, *.xinqiucc.com, live-player-log-service.bytedance.com
 
 # 穿山甲 / 巨量 / 北极星 / 小游戏推广拦截（返回空 JSON，避免 SDK 重试）
-^https?:\/\/(?:ad\.toutiao\.com|zlink\.ugsdk\.cn|ecomuser\.snssdk\.com|(?:ads|polaris|minigame|saveu)[0-9]*-normal(?:-[a-z]+)?\.(?:zijieapi|amemv|fqnovel|snssdk)\.com)(?::443)?\/ url reject-dict
-^https?:\/\/p[0-9]+-ad-sign\.byteimg\.com(?::443)?\/ url reject-200
+^https?:\/\/(?:ad\.toutiao\.com|ad\.pangle\.cn|ad\.pangolin\.cn|zlink\.ugsdk\.cn|ecomuser\.snssdk\.com|(?:ads|polaris|minigame|saveu)[0-9]*-normal(?:-[a-z]+)?\.(?:zijieapi|amemv|fqnovel|snssdk)\.com)(?::443)?\/ url reject-dict
+^https?:\/\/[^\/]*(?:ad-sign|mgsdk-sign)\.byteimg\.com(?::443)?\/ url reject-200
 
-# 穿山甲 / 巨量轮换域名族与买量外链拦截
-^https?:\/\/[^\/]*(?:pangolin|pglstatp-toutiao|ctobsnssdk|bytedance-ads|bytead|mgsdk|leads-fe|aweme-saveu)[^\/]*(?::443)?\/ url reject-dict
-^https?:\/\/(?:[^\/]+\.)?(?:dailygn\.com|hbttl\.cn|byteurl\.cn|quminglemei\.com|daztoutiao\.cn|zttapk\.bscgslb\.com|yingt\.fun|qiezibenpao\.com|tianwenca\.com|app-analytics-services\.com)(?::443)?\/ url reject-dict
+# 穿山甲 / 巨量轮换域名族、随机子域集群与买量外链拦截
+^https?:\/\/[^\/]*(?:pangolin|pglstatp-toutiao|ctobsnssdk|bytedance-ads|bytead|mgsdk|leads-fe|aweme-saveu|luckycatopen)[^\/]*(?::443)?\/ url reject-dict
+^https?:\/\/(?:[^\/]+\.)?(?:dailygn\.com|hbttl\.cn|byteurl\.cn|quminglemei\.com|daztoutiao\.cn|zttapk\.bscgslb\.com|yingt\.fun|qiezibenpao\.com|tianwenca\.com|app-analytics-services\.com|comfylink\.com|ndcpp\.com|ydycdn\.com|ydycdn\.cn|wmzfylgdsz\.com|qrstuvwxyzab\.com|wuchuyun\.com|xinqiucc\.com)(?::443)?\/ url reject-dict
 
 # 红果埋点与日志上报拦截
 ^https?:\/\/(?:[^\/]*(?:applog\.fqnovel\.com|-misc\.fqnovel\.com)|live-player-log-service\.bytedance\.com)(?::443)?\/ url reject-dict
